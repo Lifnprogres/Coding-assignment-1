@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Attendance Logger — Improved</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* small extras specific to improvements (kept minimal) */
+    .controls { gap: 10px; display: flex; flex-wrap: wrap; align-items: center; }
+    .spacer { flex: 1 1 auto; }
+    .pill { padding: 2px 8px; border-radius: 999px; background: #f0f0f0; font-size: 12px; }
+    caption { text-align: left; font-weight: 600; margin-bottom: 6px; }
+    .muted { color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Attendance Logger</h1>
+
+  <div class="row controls" id="config" data-start="2025-09-29" data-end="2025-10-29">
+    <label for="nameSelect"><strong>Student:</strong></label>
+    <select id="nameSelect" aria-label="Select your name">
+      <option value="">— Select your name —</option>
+      <option>Felipe</option> 
+      <option>Ethan</option>
+      <option>Nicholas</option>
+      <option>Ernesto</option>
+      <option>Justin</option> 
+      <option>Colten</option>
+    </select>
+
+    <button id="logBtn" disabled>Log My Time</button>
+    <button id="clearBtn" disabled title="Clears your local attendance data only">Clear My Logs</button>
+    <button id="exportBtn" disabled title="Download your logs as JSON">Export</button>
+    <span class="spacer"></span>
+    <span id="windowInfo" class="pill" aria-live="polite"></span>
+  </div>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <p id="summary" class="muted" aria-live="polite"></p>
+
+  <table id="historyTable" aria-label="Attendance history">
+    <caption>Attendance window</caption>
+    <thead>
+      <tr>
+        <th style="width: 40%;">Date</th>
+        <th>Status / Time</th>
+      </tr>
+    </thead>
+    <tbody id="historyBody">
+      <!-- Filled by JS -->
+    </tbody>
+  </table>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
